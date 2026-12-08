@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+ <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+ <meta name="theme-color" content="#921e24"><meta name="description" content="24道场景题，了解你的成就驱动、工作边界、选择底气与工作消耗。获得主副类型、个人状态解读和行动清单。">
+ <title>这份工作，把你耗成了哪种人？｜24题完整解读</title>
+ <link rel="stylesheet" href="style.css"><script defer src="data.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+ <main class="app">
+  <header class="masthead"><a href="./" aria-label="测试首页">工作之外，还有你。</a><span>完整解读 / 24 题</span></header>
+  <section id="home" class="screen">
+   <div class="eyebrow">WORK & LIFE · 自我观察</div>
+   <h1>这份工作，<br>把你<span class="red">耗成了</span><br>哪种人？</h1>
+   <p class="lead">也许你依然按时上班。<br>只是生活里的自己，越来越晚才能出现。</p>
+   <div class="tags"><span>24 道场景题</span><span>约 5 分钟</span><span>四维完整解读</span></div>
+   <div class="intro"><p>这一次，不只认领一个身份。</p><ul><li>看见你的主类型与另一种倾向</li><li>了解投入、边界、底气与消耗</li><li>找到你的保护方式、代价和下一步</li></ul></div>
+   <p class="note">请回想<strong>最近四周</strong>，选择最接近实际的一项。若没有遇到过，按最可能的反应作答。没有更好看的答案，也无需保持人设。</p>
+   <button class="primary" id="start">开始看看现在的我 <span>↗</span></button>
+   <button class="text-button" id="fresh" hidden>放下上次的答案，重新开始</button>
+   <p id="storageNote" class="small">答案仅保存在当前浏览器，可随时回来继续。不上传作答数据。</p>
+   <details class="method"><summary>这是什么测试？</summary><p>这是一份自编职场状态趣味问卷，不是经过验证的心理量表。四个维度各6题，按选项计算0—100分，再与四种预设画像比较。分数不是人群排名、概率或诊断结果。结果由固定规则与预写文本组合，不调用 AI 接口。</p></details>
+  </section>
+  <section id="quiz" class="screen" hidden aria-labelledby="question">
+   <div class="quiz-top"><button id="back" class="text-button">← 上一题</button><span id="counter"></span></div>
+   <div id="progress" role="progressbar" aria-label="答题进度" aria-valuemin="0" aria-valuemax="24" aria-valuenow="0"><div id="progressFill"></div></div>
+   <p class="eyebrow" id="qnumber"></p><h2 id="question" tabindex="-1"></h2>
+   <fieldset id="options"><legend class="visually-hidden">请选择最接近实际的一项</legend><div id="optionList"></div></fieldset>
+   <div class="quiz-bottom"><p class="small">选最接近实际的一项，不用选理想中的自己。</p><button id="next" class="primary" disabled>下一题 →</button></div>
+  </section>
+  <section id="result" class="screen" hidden aria-labelledby="resultTitle">
+   <div class="eyebrow">YOUR STATE · 此刻的你</div><h2 id="resultTitle" class="result-title" tabindex="-1">先把自己，<br>放回生活里。</h2>
+   <div id="identity" class="identity"></div>
+   <div class="actions toolbar"><button class="primary" id="saveCard">保存身份卡</button><button class="secondary" id="copy">复制我的一句话</button></div>
+   <p class="small">身份卡适合分享；下面的完整解读，可以只留给自己。</p>
+   <div id="blend" class="blend"></div>
+   <article class="panel"><div class="eyebrow">01 / 四维状态</div><h3>你把力气，花在哪里了？</h3><div id="dimensions"></div><p class="small">0—100为本问卷内的得分刻度，无人群常模。各维度独立计算，分高不代表更好。</p></article>
+   <article class="panel"><div class="eyebrow">02 / 你的具体瞬间</div><h3>标签之外，答案里的你</h3><div id="traces"></div></article>
+   <article class="panel"><div class="eyebrow">03 / 主类型解读</div><h3 id="readingTitle"></h3><div id="reading"></div></article>
+   <article class="panel"><div class="eyebrow">04 / 保护与代价</div><h3>你在保护自己，也有需要留意的地方</h3><p id="protect"></p><div class="cost"><strong>给你的一个提醒</strong><p id="cost"></p></div></article>
+   <article class="panel"><div class="eyebrow">05 / 因你而异</div><h3>先照顾最需要的那一块</h3><div id="personal"></div></article>
+   <article class="panel"><div class="eyebrow">06 / 接下来的一周</div><h3>不用立刻重启人生，先做一件小事</h3><ol id="todo"></ol></article>
+   <article class="panel cultural"><div class="eyebrow">07 / 一点趣味联想</div><h3 id="persona"></h3><p id="allusion"></p></article>
+   <div class="closing"><p>你不只是这份工作的员工。<br>你还是自己生活里，<br><strong>那个不能被替代的人。</strong></p></div>
+   <div class="actions no-print"><button class="secondary" id="print">保存完整报告 / 打印</button><button class="secondary" id="edit">回看并修改答案</button><button class="text-button" id="restart">重新测试</button></div>
+   <p class="small disclaimer">本结果反映你对近期状态的自我描述，不能定义能力、人格或未来。问卷与类型均未经心理测量学验证，不构成心理评估、医学诊断、招聘依据或辞职建议。如果持续不适已经影响日常生活，可以考虑寻求专业支持。</p>
+   <details class="method no-print"><summary>查看计分与隐私说明</summary><p>每题只计入一个维度，每维6题、每题0—3分，维度分数＝原始分÷18×100（四舍五入）。主类型取与预设四维画像距离最近的一类，副类型取第二近的一类；差距小时提示混合倾向，整体不贴合时提示仅作参考。不使用答题字母多数决。答案保存在当前浏览器的本地存储中；页面不设置分析追踪、不上传答案。静态托管服务仍可能保留正常访问日志。点击“重新测试”会清除本页面保存的答案。</p></details>
+  </section>
+  <footer class="site-footer">把工作放回工作，把你还给自己。<br><span>24 题完整解读 · 2026</span></footer>
+ </main><div id="toast" class="toast" role="status" aria-live="polite"></div>
+ <noscript>请启用 JavaScript 后开始测试；所有答案在本地计算。</noscript>
+</body></html>
